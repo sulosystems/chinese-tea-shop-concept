@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tea shop concept</title>
+  <meta name="robots" content="noindex">
+  <meta name="claude:search" content="Concept website for a Chinese loose-leaf tea shop with sample teas and prices. Scroll to watch a 3D gaiwan brew, browse the shelf, fill a basket and use a steeping timer. No orders or payments are taken.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to the teas</a>
+
+  <p class="concept">Concept preview. Sample information, no orders taken.</p>
+
+  <header class="nav">
+    <a class="logo" href="#top"><span class="seal" data-t="brand.chinese"></span><span><b data-t="brand.name"></b><small data-t="brand.tagline"></small></span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Teas</a><a href="#brew">Brewing</a><a href="#about">About</a><a href="#visit">Visit</a>
+    </nav>
+    <button class="btn" id="cartOpen" type="button">Basket <span id="cartCount">0</span></button>
+  </header>
+
+  <main id="top">
+    <section id="story" aria-label="From leaf to cup">
+      <div id="stage">
+        <canvas id="scene" aria-label="A gaiwan of tea leaves being brewed. Drag to turn it."></canvas>
+        <div class="fallback" aria-hidden="true" data-t="brand.chinese"></div>
+        <button class="reset" id="resetView" type="button">Reset view</button>
+      </div>
+      <div id="steps"></div>
+    </section>
+
+    <section id="shop" class="wrap">
+      <h2 data-t="shopTitle"></h2>
+      <p class="lead" data-t="shopText"></p>
+      <div class="filters" id="filters" role="group" aria-label="Filter teas by type"></div>
+      <div class="shelf" id="shelf"></div>
+    </section>
+
+    <section id="brew" class="band">
+      <div class="wrap brew">
+        <div>
+          <h2 data-t="brewTitle"></h2>
+          <p class="lead" data-t="brewText"></p>
+          <label for="brewTea">Tea</label>
+          <select id="brewTea"></select>
+          <dl class="brewfacts"><div><dt>Water</dt><dd id="brewTemp"></dd></div><div><dt>First steep</dt><dd id="brewSecs"></dd></div></dl>
+        </div>
+        <div class="timer">
+          <div class="bowl" id="bowl"><div class="liquid" id="liquid"></div><output id="clock" aria-live="polite">0:00</output></div>
+          <button class="btn" id="startTimer" type="button">Start timer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap about">
+      <h2 data-t="aboutTitle"></h2>
+      <p class="big" data-t="aboutText"></p>
+      <div class="quotes" id="quotes"></div>
+    </section>
+
+    <section id="visit" class="wrap visit">
+      <div>
+        <h2 data-t="visit.title"></h2>
+        <p data-t="visit.address"></p>
+        <table id="hours"></table>
+        <p><a id="mail"></a><br><span data-t="visit.phone"></span></p>
+      </div>
+      <div id="faq"></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><b data-t="brand.name"></b> <span>Concept site with sample information.</span></footer>
+
+  <dialog id="cart" aria-labelledby="cartTitle">
+    <div class="cart-head"><h2 id="cartTitle">Your basket</h2><button id="cartClose" type="button" class="ghost">Close</button></div>
+    <ul id="cartList"></ul>
+    <div class="cart-foot">
+      <p class="total"><span>Subtotal</span><b id="cartTotal"></b></p>
+      <p class="note" data-t="checkout.note"></p>
+      <button class="btn wide" id="checkout" type="button">Checkout</button>
+      <p class="note" id="checkoutMsg" role="status"></p>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
